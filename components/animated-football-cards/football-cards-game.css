@@ -1,0 +1,23 @@
+/* Ajustes de integração com a tela real do elenco do Campo Elite. */
+@media (orientation: landscape) and (max-height: 520px) {
+  #players-cards .afc-board { padding: 6px 12px 8px; border-radius: 14px; }
+  #players-cards .afc-board__header,
+  #players-cards .afc-summary,
+  #players-cards .afc-grid-heading { display: none; }
+  #players-cards .afc-toolbar { margin-bottom: 5px; }
+  #players-cards .afc-search { width: min(180px, 22vw); }
+  #players-cards .afc-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(214px, 31vw);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+  #players-cards .afc-card { height: auto; min-height: clamp(250px, calc(100vh - 120px), 300px); padding: 9px; scroll-snap-align: start; scroll-snap-stop: always; }
+  #players-cards .afc-availability--suspended { width: 100%; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 650px) {
+  #players-cards .afc-grid { grid-auto-columns: minmax(205px, 39vw); }
+  #players-cards .afc-search { width: 118px; }
+}

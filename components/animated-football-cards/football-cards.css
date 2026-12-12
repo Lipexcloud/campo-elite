@@ -1,0 +1,452 @@
+/* Animated Football Cards — estilos encapsulados em .afc-*; sem frameworks ou assets externos. */
+.afc-board {
+  --afc-bg: #0b1011;
+  --afc-surface: #11191a;
+  --afc-surface-2: #172122;
+  --afc-line: rgba(225, 244, 234, .09);
+  --afc-muted: #8a9c96;
+  --afc-text: #f2f5ed;
+  --afc-green: #c9fa68;
+  --afc-teal: #69e3ba;
+  color: var(--afc-text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid rgba(206, 249, 220, .08);
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at 88% -8%, rgba(140, 196, 84, .12), transparent 31%),
+    linear-gradient(145deg, #101819 0%, #0b1011 58%, #0e1514 100%);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .25);
+  overflow: hidden;
+}
+.afc-board *, .afc-board *::before, .afc-board *::after { box-sizing: border-box; }
+.afc-board button, .afc-board input { font: inherit; }
+.afc-board button { color: inherit; }
+.afc-board__header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 0 1px 27px; }
+.afc-kicker, .afc-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #9eafa7; font-size: 10px; font-weight: 800; letter-spacing: .15em; }
+.afc-kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--afc-green); box-shadow: 0 0 13px rgba(201, 250, 104, .85); }
+.afc-board__header h2 { margin: 12px 0 4px; color: var(--afc-text); font-size: clamp(27px, 3vw, 38px); font-weight: 770; line-height: 1.07; letter-spacing: -.045em; }
+.afc-board__header p { margin: 0; color: var(--afc-muted); font-size: 13px; }
+.afc-board__header .afc-board__scope { max-width: 680px; margin-top: 9px; padding-left: 10px; border-left: 2px solid rgba(201, 250, 104, .42); color: #aab9ae; font-size: 10px; line-height: 1.5; }
+.afc-budget { display: flex; flex-direction: column; align-items: flex-end; min-width: 205px; padding: 14px 16px; border: 1px solid rgba(201, 250, 104, .14); border-radius: 14px; background: rgba(201, 250, 104, .045); }
+.afc-budget > span { color: #9cac9d; font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+.afc-budget strong { margin: 4px 0 2px; color: var(--afc-green); font-size: 25px; line-height: 1.12; letter-spacing: -.035em; }
+.afc-budget small { display: flex; align-items: center; gap: 6px; color: #95a69c; font-size: 10px; }
+.afc-budget small i { width: 6px; height: 6px; border-radius: 50%; background: #8ce5a3; box-shadow: 0 0 9px rgba(140, 229, 163, .7); }
+.afc-summary { display: grid; grid-template-columns: repeat(3, minmax(120px, 1fr)) minmax(190px, 1.3fr); align-items: center; gap: 0; margin-bottom: 27px; padding: 15px 18px; border: 1px solid var(--afc-line); border-radius: 15px; background: rgba(255, 255, 255, .025); }
+.afc-summary > div:not(.afc-season) { display: flex; align-items: center; gap: 11px; min-height: 40px; border-right: 1px solid var(--afc-line); }
+.afc-summary__icon { display: grid; width: 31px; height: 31px; place-items: center; border: 1px solid rgba(201, 250, 104, .14); border-radius: 10px; color: var(--afc-green); background: rgba(201, 250, 104, .055); font-size: 9px; font-weight: 800; }
+.afc-summary__number { display: block; color: var(--afc-text); font-size: 19px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.afc-summary small { display: block; margin-top: 3px; color: #778780; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.afc-season { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.afc-season span { color: #74857d; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.afc-season b { color: #d7e0d9; font-size: 11px; letter-spacing: .04em; }
+.afc-season i { color: var(--afc-green); font-style: normal; }
+.afc-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+.afc-tabs { display: flex; align-items: center; gap: 5px; padding: 4px; border: 1px solid var(--afc-line); border-radius: 12px; background: rgba(0, 0, 0, .15); }
+.afc-tab { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 12px; border: 0; border-radius: 8px; color: #91a099 !important; background: transparent; cursor: pointer; font-size: 11px !important; font-weight: 720 !important; transition: color .18s ease, background .18s ease, transform .18s ease; }
+.afc-tab span { color: #607168; font-size: 9px; font-variant-numeric: tabular-nums; }
+.afc-tab:hover { color: #eaf1e9 !important; }
+.afc-tab:active { transform: scale(.97); }
+.afc-tab.is-active { color: #14200e !important; background: var(--afc-green); box-shadow: 0 3px 12px rgba(201, 250, 104, .12); }
+.afc-tab.is-active span { color: #445d2c; }
+.afc-search { display: flex; align-items: center; gap: 8px; width: min(240px, 33vw); height: 42px; padding: 0 12px; border: 1px solid var(--afc-line); border-radius: 11px; background: rgba(255, 255, 255, .035); transition: border-color .2s ease, background .2s ease; }
+.afc-search:focus-within { border-color: rgba(201, 250, 104, .45); background: rgba(255, 255, 255, .055); }
+.afc-search svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: #8da096; stroke-width: 1.8; }
+.afc-search input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--afc-text); background: transparent; font-size: 11px; }
+.afc-search input::placeholder { color: #6f8077; }
+.afc-search input::-webkit-search-cancel-button { cursor: pointer; }
+.afc-grid-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 1px 12px; color: #819189; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.afc-grid-heading > div { display: flex; align-items: center; gap: 7px; }
+.afc-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--afc-green); box-shadow: 0 0 9px rgba(201, 250, 104, .7); }
+.afc-count { color: #bcc9c1; font-size: 10px; font-weight: 700; letter-spacing: 0; }
+.afc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.afc-grid[hidden], .afc-empty[hidden] { display: none; }
+.afc-card { --pointer-x: 50%; --pointer-y: 20%; position: relative; display: flex; min-width: 0; flex-direction: column; min-height: 338px; padding: 13px; overflow: hidden; isolation: isolate; border: 1px solid rgba(227, 243, 231, .1); border-radius: 16px; outline: none; color: var(--afc-text); background: linear-gradient(160deg, rgba(255,255,255,.055), rgba(255,255,255,.016) 52%), #11191a; box-shadow: 0 8px 22px rgba(0, 0, 0, .12); cursor: pointer; animation: afc-rise .44s both cubic-bezier(.2,.7,.25,1); transition: transform .25s cubic-bezier(.2,.7,.25,1), border-color .25s ease, box-shadow .25s ease, background .25s ease; }
+.afc-card:nth-child(2) { animation-delay: .035s; }
+.afc-card:nth-child(3) { animation-delay: .07s; }
+.afc-card:nth-child(4) { animation-delay: .105s; }
+.afc-card:nth-child(5) { animation-delay: .14s; }
+.afc-card:nth-child(6) { animation-delay: .175s; }
+.afc-card:nth-child(7) { animation-delay: .21s; }
+.afc-card:nth-child(8) { animation-delay: .245s; }
+.afc-card::before { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: radial-gradient(230px circle at var(--pointer-x) var(--pointer-y), rgba(220, 255, 223, .095), transparent 67%); content: ""; opacity: 0; transition: opacity .22s ease; pointer-events: none; }
+.afc-card::after { position: absolute; z-index: -1; top: -50px; right: -48px; width: 155px; height: 155px; border: 1px solid rgba(220, 250, 228, .055); border-radius: 50%; box-shadow: 0 0 0 17px rgba(220, 250, 228, .02), 0 0 0 35px rgba(220, 250, 228, .015); content: ""; pointer-events: none; }
+.afc-card:hover, .afc-card:focus-visible { transform: translateY(-5px); border-color: rgba(201, 250, 104, .39); box-shadow: 0 16px 32px rgba(0, 0, 0, .24), 0 0 20px rgba(144, 222, 139, .055); }
+.afc-card:hover::before, .afc-card:focus-visible::before { opacity: 1; }
+.afc-card:focus-visible { outline: 2px solid rgba(201, 250, 104, .72); outline-offset: 3px; }
+.afc-card--mint { --tone: #c9fa68; --tone-rgb: 201,250,104; }
+.afc-card--blue { --tone: #83caff; --tone-rgb: 131,202,255; }
+.afc-card--gold { --tone: #ffd477; --tone-rgb: 255,212,119; }
+.afc-card--violet { --tone: #c1a1ff; --tone-rgb: 193,161,255; }
+.afc-card--coral { --tone: #ff9d83; --tone-rgb: 255,157,131; }
+.afc-card__topline { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; min-height: 23px; }
+.afc-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border: 1px solid rgba(var(--tone-rgb), .18); border-radius: 6px; color: var(--tone); background: rgba(var(--tone-rgb), .075); font-size: 8px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+.afc-chip i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 7px currentColor; }
+.afc-favorite { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid transparent; border-radius: 9px; color: #74837c !important; background: transparent; cursor: pointer; transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
+.afc-favorite svg { width: 15px; height: 15px; }
+.afc-favorite:hover { transform: scale(1.1); color: #ffd18f !important; background: rgba(255, 194, 119, .1); }
+.afc-favorite.is-active { color: #ff9e87 !important; background: rgba(255, 157, 131, .1); }
+.afc-person-art { position: relative; display: flex; min-height: 154px; align-items: center; justify-content: center; margin: -2px -3px 4px; overflow: hidden; border-bottom: 1px solid rgba(255, 255, 255, .055); background: radial-gradient(ellipse at 50% 70%, rgba(var(--tone-rgb), .13), transparent 60%); }
+.afc-person-art::before { position: absolute; right: 6%; bottom: 6px; left: 6%; height: 40px; border: 1px solid rgba(228, 246, 230, .055); border-radius: 50%; transform: perspective(100px) rotateX(64deg); content: ""; }
+.afc-person-art::after { position: absolute; top: 14px; left: 15px; width: 45px; height: 45px; border-top: 1px solid rgba(var(--tone-rgb), .25); border-left: 1px solid rgba(var(--tone-rgb), .25); border-radius: 10px 0 0; content: ""; opacity: .7; }
+.afc-portrait { position: absolute; top: 7px; bottom: 0; left: 50%; width: 148px; overflow: hidden; transform: translateX(-50%); }
+.afc-portrait__halo { position: absolute; top: 12px; left: 50%; width: 96px; height: 96px; border: 1px solid rgba(var(--tone-rgb), .3); border-radius: 50%; background: radial-gradient(circle, rgba(var(--tone-rgb), .16), rgba(var(--tone-rgb), .035) 55%, transparent 70%); box-shadow: 0 0 32px rgba(var(--tone-rgb), .08); transform: translateX(-50%); animation: afc-breathe 4s ease-in-out infinite; }
+.afc-figure__head { position: absolute; top: 27px; left: 50%; width: 34px; height: 41px; border: 1px solid rgba(251, 221, 190, .22); border-radius: 47% 47% 43% 43%; background: linear-gradient(115deg, #bd866c, #885d53 74%); box-shadow: inset -5px -2px 0 rgba(51, 25, 27, .2), 0 -6px 0 -1px #23272a; transform: translateX(-50%); }
+.afc-figure__head::after { position: absolute; top: 15px; left: 5px; width: 4px; height: 3px; border-radius: 50%; background: rgba(31, 29, 27, .75); box-shadow: 18px 0 rgba(31, 29, 27, .75), 9px 7px 0 -1px rgba(105, 51, 46, .7); content: ""; }
+.afc-figure__body { position: absolute; top: 66px; left: 50%; width: 91px; height: 112px; border: 1px solid rgba(var(--tone-rgb), .36); border-radius: 42px 42px 5px 5px; background: linear-gradient(105deg, rgba(var(--tone-rgb), .75), rgba(var(--tone-rgb), .24) 47%, rgba(var(--tone-rgb), .6)), repeating-linear-gradient(90deg, transparent 0 13px, rgba(255,255,255,.07) 14px 15px); box-shadow: inset 0 12px 18px rgba(255, 255, 255, .08), 0 -4px 22px rgba(var(--tone-rgb), .1); transform: translateX(-50%); }
+.afc-figure__body::before { position: absolute; top: -4px; left: 50%; width: 15px; height: 32px; border-right: 1px solid rgba(255,255,255,.28); border-bottom: 1px solid rgba(255,255,255,.28); border-left: 1px solid rgba(255,255,255,.28); background: rgba(19, 31, 29, .35); clip-path: polygon(0 0,100% 0,50% 100%); content: ""; transform: translateX(-50%); }
+.afc-portrait__photo { position: absolute; z-index: 2; top: 8px; left: 50%; width: 100px; height: 142px; border: 1px solid rgba(255,255,255,.16); border-radius: 48px 48px 8px 8px; object-fit: cover; object-position: top center; transform: translateX(-50%); }
+.afc-person-art__crest { position: absolute; z-index: 3; top: 9px; left: 10px; display: grid; width: 38px; height: 38px; place-items: center; overflow: hidden; border: 1px solid rgba(241,248,235,.18); border-radius: 11px; background: rgba(12,18,18,.82); box-shadow: 0 5px 15px rgba(0,0,0,.26); }
+.afc-person-art__crest img { display: block; width: 100%; height: 100%; padding: 4px; object-fit: contain; }
+.afc-person-art__crest b { color: var(--tone); font-size: 10px; font-weight: 900; letter-spacing: .04em; }
+.afc-person-art__crest b[hidden] { display: none; }
+.afc-portrait__number { position: absolute; top: 105px; left: 50%; color: rgba(255, 255, 255, .82); font-size: 23px; font-weight: 900; letter-spacing: -.06em; text-shadow: 0 2px 10px rgba(0,0,0,.55); transform: translateX(-50%); }
+.afc-portrait__initials { position: absolute; right: 13px; bottom: 9px; color: rgba(var(--tone-rgb), .72); font-size: 8px; font-weight: 850; letter-spacing: .14em; }
+.afc-rating { position: absolute; top: 7px; right: 8px; display: flex; min-width: 43px; flex-direction: column; align-items: center; padding: 5px 6px 4px; border: 1px solid rgba(var(--tone-rgb), .24); border-radius: 8px; background: rgba(12, 18, 18, .76); box-shadow: 0 5px 14px rgba(0,0,0,.2); backdrop-filter: blur(8px); }
+.afc-rating b { color: var(--tone); font-size: 19px; line-height: 1; letter-spacing: -.06em; }
+.afc-rating small { margin-top: 3px; color: #9ca9a0; font-size: 7px; font-weight: 900; letter-spacing: .1em; }
+.afc-person-art__tag { position: absolute; bottom: 10px; left: 10px; padding: 4px 7px; border: 1px solid rgba(var(--tone-rgb), .2); border-radius: 5px; color: var(--tone); background: rgba(12, 18, 18, .74); font-size: 8px; font-weight: 750; backdrop-filter: blur(7px); }
+.afc-player-copy { flex: 1; padding: 2px 1px 0; }
+.afc-player-head, .afc-person-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.afc-player-copy .afc-eyebrow { color: #82938a; font-size: 8px; letter-spacing: .1em; }
+.afc-player-copy h3, .afc-match-info h3 { margin: 3px 0 1px; color: #f1f5ee; font-size: 17px; font-weight: 760; line-height: 1.12; letter-spacing: -.035em; }
+.afc-player-copy p, .afc-match-info p { margin: 0; color: #94a39b; font-size: 10px; }
+.afc-bars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 11px; }
+.afc-bar__line { display: flex; align-items: center; justify-content: space-between; gap: 2px; color: #75857c; font-size: 7px; font-weight: 800; letter-spacing: .08em; }
+.afc-bar__line b { color: #d5dfd7; font-size: 8px; font-variant-numeric: tabular-nums; }
+.afc-bar__track { display: block; height: 3px; margin-top: 5px; overflow: hidden; border-radius: 5px; background: rgba(255,255,255,.08); }
+.afc-bar__track i { display: block; width: var(--bar-value); height: 100%; border-radius: inherit; background: var(--tone); box-shadow: 0 0 7px rgba(var(--tone-rgb), .5); animation: afc-fill .75s .17s both cubic-bezier(.2,.7,.25,1); }
+.afc-traits { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.afc-trait { padding: 4px 6px; border: 1px solid rgba(222, 239, 226, .075); border-radius: 5px; color: #9aa99f; background: rgba(255,255,255,.025); font-size: 8px; }
+.afc-card__footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.07); }
+.afc-card__footer > span { overflow: hidden; color: #a2b0a8; font-size: 9px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.afc-card__footer button { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; min-height: 27px; padding: 0 8px; border: 1px solid rgba(var(--tone-rgb), .23); border-radius: 7px; color: var(--tone) !important; background: rgba(var(--tone-rgb), .075); cursor: pointer; font-size: 8px !important; font-weight: 800 !important; transition: background .18s ease, transform .18s ease; }
+.afc-card__footer button:hover { transform: translateY(-1px); background: rgba(var(--tone-rgb), .16); }
+.afc-card__footer button span { font-size: 12px; }
+.afc-rating--small { position: static; min-width: 37px; padding: 4px 5px; }
+.afc-rating--small b { font-size: 16px; }
+.afc-transfer-details { display: flex; justify-content: space-between; gap: 8px; margin-top: 11px; padding: 8px 9px; border: 1px solid rgba(255,255,255,.075); border-radius: 8px; background: rgba(255,255,255,.025); }
+.afc-transfer-details span { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.afc-transfer-details small { color: #77867e; font-size: 7px; font-weight: 800; letter-spacing: .1em; }
+.afc-transfer-details b { overflow: hidden; color: #dce5dc; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.afc-transfer-details .afc-status-text { color: var(--tone); }
+.afc-transfer-art { position: relative; display: grid; min-height: 154px; place-items: center; margin: -2px -3px 4px; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.055); background: radial-gradient(ellipse at 52% 56%, rgba(var(--tone-rgb), .16), transparent 58%); }
+.afc-transfer-art::before, .afc-transfer-art::after { position: absolute; width: 120px; height: 120px; border: 1px solid rgba(var(--tone-rgb), .14); border-radius: 50%; content: ""; }
+.afc-transfer-art::after { width: 166px; height: 166px; opacity: .5; }
+.afc-transfer-monogram { display: grid; width: 80px; height: 80px; place-items: center; border: 1px solid rgba(var(--tone-rgb), .42); border-radius: 22px; color: var(--tone); background: linear-gradient(145deg, rgba(var(--tone-rgb), .21), rgba(15, 23, 23, .95)); box-shadow: 0 12px 34px rgba(var(--tone-rgb), .13); font-size: 27px; font-weight: 800; letter-spacing: -.08em; transform: rotate(-7deg); animation: afc-float 4s ease-in-out infinite; }
+.afc-transfer-arrow { position: absolute; top: 26px; right: 23%; color: rgba(var(--tone-rgb), .75); font-size: 26px; animation: afc-float 3.6s ease-in-out infinite reverse; }
+.afc-transfer-plus { position: absolute; right: calc(50% - 58px); bottom: 28px; display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid rgba(var(--tone-rgb), .35); border-radius: 50%; color: var(--tone); background: #151b19; font-size: 16px; }
+.afc-transfer-spark { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--tone); box-shadow: 0 0 10px var(--tone); animation: afc-twinkle 2.3s ease-in-out infinite; }
+.afc-transfer-spark--a { top: 39px; left: 24%; }
+.afc-transfer-spark--b { right: 21%; bottom: 34px; animation-delay: .8s; }
+.afc-match-art { position: relative; display: flex; min-height: 126px; align-items: center; justify-content: center; gap: 14px; margin: 0 -1px; overflow: hidden; }
+.afc-match-glow { position: absolute; bottom: 1px; left: 50%; width: 170px; height: 42px; border-radius: 50%; background: rgba(var(--tone-rgb), .15); filter: blur(26px); transform: translateX(-50%); }
+.afc-match-orb { position: relative; z-index: 1; display: grid; width: 67px; height: 67px; place-items: center; border: 1px solid rgba(var(--tone-rgb), .43); border-radius: 50%; color: var(--tone); background: radial-gradient(circle at 36% 30%, rgba(var(--tone-rgb), .24), rgba(16, 24, 23, .95) 68%); box-shadow: 0 8px 28px rgba(var(--tone-rgb), .1), inset 0 0 14px rgba(var(--tone-rgb), .07); font-size: 25px; font-weight: 850; letter-spacing: -.06em; animation: afc-float 4s ease-in-out infinite; }
+.afc-match-orb--two { border-color: rgba(177, 195, 204, .25); color: #d6e4e7; background: radial-gradient(circle at 36% 30%, rgba(154, 197, 211, .18), rgba(16, 24, 23, .95) 68%); animation-delay: .5s; }
+.afc-match-vs { z-index: 1; color: #75857c; font-size: 9px; font-weight: 900; letter-spacing: .14em; }
+.afc-match-info { padding: 1px 1px 0; }
+.afc-match-info .afc-eyebrow { color: var(--tone); font-size: 8px; }
+.afc-match-info h3 { font-size: 15px; }
+.afc-match-meta { display: flex; justify-content: space-between; gap: 6px; margin-top: 8px; color: #85948a; font-size: 8px; }
+.afc-match-meta b { color: var(--tone); font-weight: 750; }
+.afc-mini-stats { display: flex; justify-content: space-between; gap: 6px; margin-top: 10px; padding: 8px 7px; border: 1px solid rgba(255,255,255,.065); border-radius: 8px; background: rgba(255,255,255,.025); }
+.afc-mini-stats span { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.afc-mini-stats b { color: #e0e9e1; font-size: 12px; }
+.afc-mini-stats small { color: #78877f; font-size: 6px; font-weight: 800; letter-spacing: .08em; }
+.afc-empty { min-height: 210px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px dashed rgba(225,244,234,.13); border-radius: 15px; color: #91a097; }
+.afc-empty:not([hidden]) { display: flex; }
+.afc-empty > span { color: var(--afc-green); font-size: 28px; }
+.afc-empty b { color: #dfe8df; font-size: 14px; }
+.afc-empty small { color: #829087; font-size: 11px; }
+.afc-modal { width: min(450px, calc(100vw - 32px)); max-width: none; padding: 29px; border: 1px solid rgba(201, 250, 104, .22); border-radius: 20px; color: var(--afc-text); background: linear-gradient(150deg, #192323, #0c1213 75%); box-shadow: 0 24px 100px rgba(0,0,0,.55); }
+.afc-modal::backdrop { background: rgba(3, 7, 7, .72); backdrop-filter: blur(7px); }
+.afc-modal[open] { animation: afc-modal-in .2s ease-out both; }
+.afc-modal form { position: absolute; top: 13px; right: 13px; }
+.afc-modal__close { display: grid; width: 31px; height: 31px; place-items: center; border: 1px solid rgba(255,255,255,.12); border-radius: 9px; color: #b8c4bb !important; background: rgba(255,255,255,.04); cursor: pointer; font-size: 21px !important; }
+.afc-modal h2 { margin: 14px 35px 5px 0; color: #f1f5ed; font-size: 28px; letter-spacing: -.05em; line-height: 1.05; }
+.afc-modal__role { margin: 0; color: #99a89f; font-size: 12px; }
+.afc-modal__description { margin: 18px 0; color: #c1cdc4; font-size: 13px; line-height: 1.65; }
+.afc-detail-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.afc-detail-stat { display: flex; min-width: 76px; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.08); border-radius: 9px; background: rgba(255,255,255,.035); }
+.afc-detail-stat b { color: var(--afc-green); font-size: 18px; }
+.afc-detail-stat span { color: #839188; font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+.afc-modal__action { display: flex; width: 100%; align-items: center; justify-content: space-between; margin-top: 21px; padding: 12px 14px; border: 1px solid rgba(201,250,104,.24); border-radius: 10px; color: #e0f1c4 !important; background: rgba(201,250,104,.085); cursor: pointer; font-size: 11px !important; font-weight: 800 !important; transition: background .18s ease; }
+.afc-modal__action:hover { background: rgba(201,250,104,.16); }
+.afc-modal__action span { color: var(--afc-green); font-size: 16px; }
+.afc-toast { position: fixed; z-index: 30; right: max(22px, calc((100vw - 1320px) / 2 + 22px)); bottom: 22px; max-width: min(390px, calc(100vw - 36px)); padding: 12px 16px; border: 1px solid rgba(201,250,104,.3); border-radius: 11px; color: #eaf5dc; background: #17211a; box-shadow: 0 12px 35px rgba(0,0,0,.35); font-size: 12px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
+.afc-toast.is-visible { opacity: 1; transform: translateY(0); }
+
+@keyframes afc-rise { from { opacity: 0; transform: translateY(11px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes afc-fill { from { width: 0; } to { width: var(--bar-value); } }
+@keyframes afc-breathe { 0%, 100% { transform: translateX(-50%) scale(1); opacity: .85; } 50% { transform: translateX(-50%) scale(1.06); opacity: 1; } }
+@keyframes afc-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes afc-twinkle { 0%, 100% { opacity: .35; scale: .7; } 50% { opacity: 1; scale: 1.45; } }
+@keyframes afc-modal-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 1100px) {
+  .afc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .afc-summary { grid-template-columns: repeat(3, minmax(95px, 1fr)) minmax(145px, 1.2fr); padding-inline: 13px; }
+}
+@media (max-width: 800px) {
+  .afc-board { padding: 19px; border-radius: 20px; }
+  .afc-board__header { align-items: flex-start; }
+  .afc-budget { min-width: 166px; padding: 11px 12px; }
+  .afc-budget strong { font-size: 21px; }
+  .afc-summary { grid-template-columns: repeat(3, 1fr); row-gap: 13px; }
+  .afc-summary > div:not(.afc-season):nth-child(3) { border: 0; }
+  .afc-season { grid-column: 1 / -1; align-items: flex-start; padding-top: 10px; border-top: 1px solid var(--afc-line); }
+  .afc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .afc-card { min-height: 330px; }
+}
+@media (max-width: 560px) {
+  .afc-board { padding: 15px; border-radius: 17px; }
+  .afc-board__header { flex-direction: column; gap: 15px; padding-bottom: 18px; }
+  .afc-board__header h2 { font-size: 29px; }
+  .afc-budget { width: 100%; align-items: flex-start; }
+  .afc-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 19px; padding: 12px 9px; }
+  .afc-summary > div:not(.afc-season) { gap: 6px; min-height: 34px; }
+  .afc-summary__icon { width: 25px; height: 25px; border-radius: 8px; font-size: 7px; }
+  .afc-summary__number { font-size: 16px; }
+  .afc-summary small { font-size: 7px; letter-spacing: .06em; }
+  .afc-toolbar { align-items: stretch; flex-direction: column; }
+  .afc-tabs { overflow-x: auto; }
+  .afc-tab { flex: 0 0 auto; padding-inline: 10px; }
+  .afc-search { width: 100%; }
+  .afc-grid-heading > span { max-width: 130px; text-align: right; font-size: 7px; }
+  .afc-grid { grid-template-columns: 1fr; gap: 10px; }
+  .afc-card { min-height: 322px; }
+  .afc-person-art { min-height: 162px; }
+  .afc-match-art, .afc-transfer-art { min-height: 130px; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1000px) {
+  .afc-board { max-width: none; padding: 9px 12px; border-radius: 14px; }
+  .afc-board__header { align-items: center; gap: 10px; padding: 0 1px 8px; }
+  .afc-kicker { gap: 6px; font-size: 8px; }
+  .afc-board__header h2 { margin: 4px 0 1px; font-size: 20px; }
+  .afc-board__header p { font-size: 9px; }
+  .afc-budget { min-width: 0; padding: 6px 9px; border-radius: 10px; }
+  .afc-budget > span { font-size: 7px; }
+  .afc-budget strong { margin: 2px 0; font-size: 17px; }
+  .afc-budget small { font-size: 8px; }
+  .afc-summary { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(120px, 1.15fr); margin-bottom: 8px; padding: 5px 9px; border-radius: 10px; }
+  .afc-summary > div:not(.afc-season) { min-height: 27px; gap: 6px; }
+  .afc-summary > div:not(.afc-season):nth-child(3) { border-right: 1px solid var(--afc-line); }
+  .afc-summary__icon { width: 23px; height: 23px; border-radius: 7px; font-size: 7px; }
+  .afc-summary__number { font-size: 15px; }
+  .afc-summary small { margin-top: 2px; font-size: 7px; letter-spacing: .05em; }
+  .afc-season { grid-column: auto; align-items: flex-end; gap: 2px; padding-top: 0; border-top: 0; }
+  .afc-season span { font-size: 7px; }
+  .afc-season b { font-size: 9px; }
+  .afc-toolbar { flex-wrap: nowrap; gap: 8px; margin-bottom: 7px; }
+  .afc-tabs { min-width: 0; gap: 3px; padding: 3px; overflow-x: auto; scrollbar-width: none; }
+  .afc-tabs::-webkit-scrollbar { display: none; }
+  .afc-tab { flex: 0 0 auto; min-height: 32px; padding: 0 8px; font-size: 9px !important; }
+  .afc-search { flex: 0 0 min(180px, 22vw); width: min(180px, 22vw); height: 34px; padding: 0 9px; }
+  .afc-search input { font-size: 10px; }
+  .afc-grid-heading { margin: 0 1px 5px; font-size: 8px; }
+  .afc-grid-heading > span { max-width: 175px; font-size: 7px; }
+  .afc-count { font-size: 9px; }
+  .afc-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(214px, 31vw); gap: 9px; align-items: stretch; overflow-x: auto; padding: 1px 2px 7px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-color: rgba(201, 250, 104, .45) rgba(255, 255, 255, .06); scrollbar-width: thin; }
+  .afc-grid::-webkit-scrollbar { height: 4px; }
+  .afc-grid::-webkit-scrollbar-track { border-radius: 5px; background: rgba(255, 255, 255, .06); }
+  .afc-grid::-webkit-scrollbar-thumb { border-radius: 5px; background: rgba(201, 250, 104, .45); }
+  .afc-card { min-height: 220px; height: 220px; padding: 9px; border-radius: 12px; scroll-snap-align: start; scroll-snap-stop: always; }
+  .afc-card__topline { min-height: 26px; }
+  .afc-chip { padding: 4px 7px; font-size: 7px; }
+  .afc-favorite { width: 32px; height: 32px; }
+  .afc-board__header .afc-board__scope { max-width: 620px; margin-top: 4px; font-size: 8px; }
+  .afc-person-art { flex: 0 0 68px; min-height: 68px; height: 68px; margin: -1px -2px 3px; }
+  .afc-portrait { top: -8px; bottom: -34px; transform: translateX(-50%) scale(.48); transform-origin: 50% 100%; }
+  .afc-portrait__photo { top: 17px; width: 100px; height: 142px; }
+  .afc-person-art__crest { top: 5px; left: 6px; width: 29px; height: 29px; border-radius: 8px; }
+  .afc-person-art__crest img { padding: 3px; }
+  .afc-person-art__crest b { font-size: 8px; }
+  .afc-person-art__tag { bottom: 5px; left: 6px; padding: 3px 5px; font-size: 7px; }
+  .afc-rating { top: 4px; right: 5px; min-width: 35px; padding: 4px 5px 3px; }
+  .afc-rating b { font-size: 15px; }
+  .afc-player-copy { padding-top: 1px; }
+  .afc-player-copy .afc-eyebrow { font-size: 7px; }
+  .afc-player-copy h3 { margin-top: 2px; font-size: 14px; }
+  .afc-player-copy p { font-size: 9px; }
+  .afc-bars { gap: 6px; margin-top: 6px; }
+  .afc-bar__line { font-size: 6px; }
+  .afc-bar__line b { font-size: 7px; }
+  .afc-bar__track { margin-top: 4px; }
+  .afc-traits { display: none; }
+  .afc-card__footer { gap: 6px; margin-top: auto; padding-top: 6px; }
+  .afc-card__footer > span { font-size: 8px; }
+  .afc-card__footer button { min-height: 30px; gap: 5px; padding: 0 7px; font-size: 8px !important; }
+  .afc-transfer-art { min-height: 67px; height: 67px; margin: -1px -2px 3px; }
+  .afc-transfer-art::before { width: 58px; height: 58px; }
+  .afc-transfer-art::after { width: 84px; height: 84px; }
+  .afc-transfer-monogram { width: 43px; height: 43px; border-radius: 13px; font-size: 18px; }
+  .afc-transfer-arrow { top: 9px; font-size: 19px; }
+  .afc-transfer-plus { right: calc(50% - 33px); bottom: 6px; width: 20px; height: 20px; font-size: 13px; }
+  .afc-transfer-spark--a { top: 17px; }
+  .afc-transfer-spark--b { bottom: 13px; }
+  .afc-transfer-details { margin-top: 5px; padding: 5px 7px; }
+  .afc-transfer-details small { font-size: 6px; }
+  .afc-transfer-details b { font-size: 8px; }
+  .afc-transfer-copy .afc-player-head h3 { font-size: 14px; }
+  .afc-transfer-copy .afc-bars { margin-top: 6px; }
+  .afc-match-art { flex: 0 0 58px; min-height: 58px; height: 58px; gap: 9px; }
+  .afc-match-orb { width: 43px; height: 43px; font-size: 17px; }
+  .afc-match-info .afc-eyebrow { font-size: 7px; }
+  .afc-match-info h3 { margin: 2px 0 1px; font-size: 13px; }
+  .afc-match-info p { font-size: 8px; }
+  .afc-match-meta { margin-top: 5px; font-size: 7px; }
+  .afc-mini-stats { margin-top: 6px; padding: 5px; }
+  .afc-mini-stats b { font-size: 10px; }
+  .afc-mini-stats small { font-size: 5px; }
+  .afc-modal { max-height: calc(100vh - 24px); overflow-y: auto; padding: 20px; }
+  .afc-modal h2 { font-size: 23px; }
+  .afc-modal__description { margin: 11px 0; font-size: 11px; }
+  .afc-modal__action { min-height: 40px; margin-top: 14px; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 650px) {
+  .afc-board { padding: 8px 10px; }
+  .afc-board__header h2 { font-size: 18px; }
+  .afc-budget { padding: 5px 7px; }
+  .afc-budget strong { font-size: 15px; }
+  .afc-summary { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(105px, 1.1fr); padding: 4px 7px; }
+  .afc-summary__icon { width: 20px; height: 20px; font-size: 6px; }
+  .afc-summary > div:not(.afc-season) { gap: 4px; }
+  .afc-tabs { max-width: calc(100% - 126px); }
+  .afc-tab { padding-inline: 6px; }
+  .afc-search { flex-basis: 118px; width: 118px; }
+  .afc-grid { grid-auto-columns: minmax(205px, 39vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .afc-board *, .afc-board *::before, .afc-board *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* Disponibilidade do atleta: status real é opcional; texto mantém o estado compreensível sem depender da cor. */
+.afc-availability{display:inline-flex;max-width:100%;align-items:center;gap:6px;margin-top:8px;padding:4px 7px;border:1px solid rgba(222,239,226,.09);border-radius:6px;color:#b8c9bc;background:rgba(255,255,255,.035);font-size:8px;font-weight:800;line-height:1.35}.afc-availability::before{width:6px;height:6px;flex:none;border-radius:50%;background:currentColor;content:""}.afc-availability strong{font-size:8px;font-weight:850}.afc-availability small{overflow:hidden;color:inherit;font-size:7px;font-weight:650;text-overflow:ellipsis;white-space:nowrap;opacity:.85}.afc-availability--available{border-color:rgba(116,220,153,.22);color:#8be5a5;background:rgba(76,190,116,.07)}.afc-availability--injured{border-color:rgba(255,190,106,.27);color:#ffd08b;background:rgba(234,158,77,.08)}.afc-availability--suspended{border-color:rgba(255,142,128,.27);color:#ffab9b;background:rgba(225,105,97,.08)}.afc-availability--unknown{border-color:rgba(205,217,211,.13);color:#aab9b1;background:rgba(205,217,211,.035)}
+
+.afc-availability--suspended{display:grid;grid-template-columns:6px minmax(0,1fr);column-gap:6px;row-gap:2px}.afc-availability--suspended::before{grid-column:1;grid-row:1;margin-top:3px}.afc-availability--suspended strong{grid-column:2}.afc-availability--suspended small{grid-column:2;overflow:visible;text-overflow:clip;white-space:normal}
+
+/* Elenco em linguagem de transmissão: identidade, contraste e uniformes gráficos. */
+.afc-card {
+  border-color: rgba(201,250,104,.13);
+  border-radius: 18px;
+  background: linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 54%),#101817;
+  box-shadow: 0 12px 28px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.035);
+}
+.afc-card::after { border-color: rgba(201,250,104,.075); box-shadow: 0 0 0 17px rgba(201,250,104,.018),0 0 0 37px rgba(201,250,104,.012); }
+.afc-person-art {
+  border-radius: 12px;
+  background: linear-gradient(90deg,transparent 49.7%,rgba(224,245,222,.045) 50%,transparent 50.3%),radial-gradient(ellipse at 50% 85%,rgba(var(--tone-rgb),.17),transparent 63%),linear-gradient(180deg,rgba(7,13,13,.04),rgba(8,15,14,.42));
+}
+.afc-person-art::before { right: 12%; left: 12%; bottom: 7px; border-color: rgba(201,250,104,.13); box-shadow: 0 0 0 11px rgba(201,250,104,.025); }
+.afc-portrait__halo { border-color: rgba(var(--tone-rgb),.22); background: radial-gradient(circle,rgba(var(--tone-rgb),.13),rgba(var(--tone-rgb),.025) 56%,transparent 72%); }
+/* Sem foto licenciada, a figura é um uniforme abstrato, nunca um rosto fictício. */
+.afc-figure__head { display: none; }
+.afc-figure__body {
+  top: 39px; width: 112px; height: 142px; border-radius: 24px 24px 5px 5px;
+  background: linear-gradient(90deg,rgba(5,13,12,.28) 0 11%,transparent 12% 39%,rgba(255,255,255,.14) 40% 42%,transparent 43% 57%,rgba(255,255,255,.08) 58% 60%,transparent 61% 88%,rgba(5,13,12,.24) 89%),linear-gradient(110deg,rgba(var(--tone-rgb),.88),rgba(var(--tone-rgb),.35) 50%,rgba(var(--tone-rgb),.72));
+  clip-path: polygon(29% 0,71% 0,87% 12%,100% 25%,87% 37%,79% 31%,79% 100%,21% 100%,21% 31%,13% 37%,0 25%,13% 12%);
+}
+.afc-figure__body::before { top: 5px; width: 16px; height: 26px; opacity: .8; }
+.afc-portrait__number { top: 80px; color: #f4f8ee; font-size: 28px; font-variant-numeric: tabular-nums; text-shadow: 0 2px 12px rgba(0,0,0,.56); }
+.afc-person-art__crest { border-color: rgba(201,250,104,.25); border-radius: 10px; background: rgba(8,15,14,.9); }
+.afc-person-art__tag { max-width: calc(100% - 62px); overflow: hidden; border-radius: 999px; text-overflow: ellipsis; white-space: nowrap; }
+.afc-player-copy h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.afc-player-copy p { color: #c1cec4; font-weight: 650; }
+.afc-availability { border-radius: 999px; letter-spacing: .01em; }
+.afc-card__footer { border-top-color: rgba(201,250,104,.12); }
+.afc-card__footer > span { color: #afbeb2; }
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1000px) {
+  .afc-card { min-height: 222px; height: auto; padding: 9px 10px 8px; border-radius: 14px; }
+  .afc-card__topline { min-height: 24px; }
+  .afc-person-art { flex: 0 0 74px; min-height: 74px; height: 74px; margin: 0 -2px 4px; border-radius: 9px; }
+  .afc-portrait { top: -2px; bottom: -30px; transform: translateX(-50%) scale(.53); }
+  .afc-person-art__crest { top: 5px; left: 6px; width: 30px; height: 30px; }
+  .afc-person-art__tag { bottom: 5px; left: 6px; max-width: calc(100% - 54px); padding: 3px 7px; font-size: 7px; }
+  .afc-player-copy { padding: 1px 2px 0; }
+  .afc-person-title > div { min-width: 0; flex: 1 1 auto; }
+  .afc-player-copy h3 { display: -webkit-box; max-width: 100%; margin-top: 2px; overflow: hidden; font-size: 14px; line-height: 1.08; white-space: normal; overflow-wrap: anywhere; text-overflow: clip; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .afc-player-copy p { font-size: 9px; line-height: 1.2; }
+  .afc-availability { max-width: 100%; gap: 5px; margin-top: 5px; padding: 3px 7px; line-height: 1.25; }
+  .afc-availability strong { font-size: 7px; }
+  .afc-availability small { font-size: 6px; }
+  .afc-card__footer { margin-top: auto; padding-top: 5px; }
+  .afc-grid { grid-auto-columns: minmax(205px,calc((100vw - 100px) / 3)); }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1000px) {
+  .afc-portrait { top: 0; bottom: auto; height: 148px; transform: translateX(-50%) scale(.49); transform-origin: 50% 0; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1000px) {
+  .afc-person-art__tag { top: 5px; right: 6px; bottom: auto; left: auto; max-width: calc(100% - 46px); }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1000px) {
+  .afc-grid { scrollbar-width: none; }
+  .afc-grid::-webkit-scrollbar { display: none; }
+}
+
+
+/* Tipografia mínima para leitura em telas compactas na horizontal. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1000px) {
+  .afc-player-copy h3 { font-size: 15px; }
+  .afc-player-copy p,
+  .afc-player-copy .afc-eyebrow,
+  .afc-card__footer > span { font-size: 10px; }
+  .afc-person-art__tag,
+  .afc-rating small,
+  .afc-bar__line,
+  .afc-bar__line b,
+  .afc-trait,
+  .afc-availability,
+  .afc-availability strong,
+  .afc-availability small { font-size: 9px; }
+  .afc-card__footer button { font-size: 9px !important; }
+  .afc-bar__line { gap: 4px; letter-spacing: .02em; }
+}
+
+
+/* QA: cards compactos, títulos acessíveis e trilho sem expandir a página em paisagem. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1000px) {
+  .afc-board { width: 100%; max-width: 100%; min-width: 0; overflow-x: clip; }
+  .afc-grid {
+    display: grid;
+    width: 100%; max-width: 100%; min-width: 0;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(205px, 31vw);
+    gap: 10px;
+    overflow-x: auto; overflow-y: hidden;
+    padding: 1px 3px 5px;
+    scroll-padding-inline: 3px;
+    overscroll-behavior-inline: contain;
+    touch-action: pan-x pan-y;
+  }
+  .afc-card { min-width: 0; min-height: 220px; height: 220px; max-height: 220px; padding: 8px; }
+  .afc-card--player .afc-person-art { flex: 0 0 34px; min-height: 34px; height: 34px; margin-bottom: 2px; }
+  .afc-player-copy { min-width: 0; min-height: 0; overflow: hidden; }
+  .afc-person-title > div { min-width: 0; flex: 1 1 auto; }
+  .afc-card--player .afc-player-copy h3 {
+    display: -webkit-box; max-width: 100%; max-height: 3.15em;
+    margin-top: 1px; overflow: hidden; font-size: 13px; line-height: 1.02;
+    white-space: normal; overflow-wrap: anywhere; text-overflow: clip;
+    -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+  }
+  .afc-card--player .afc-player-copy .afc-eyebrow { max-width: 100%; overflow: hidden; font-size: 10px; line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }
+  .afc-card--player .afc-player-copy p { overflow: hidden; font-size: 10px; line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }
+  .afc-card--player .afc-person-art__tag { max-width: calc(100% - 46px); font-size: 10px; line-height: 1.1; }
+  .afc-card--player .afc-availability { max-width: 100%; gap: 5px; margin-top: 4px; padding: 3px 6px; font-size: 10px; line-height: 1.1; }
+  .afc-card--player .afc-availability strong { font-size: 10px; line-height: 1.1; }
+  .afc-card--player .afc-availability--unknown strong { white-space: nowrap; }
+  .afc-card--player .afc-availability small { font-size: 9px; line-height: 1.1; }
+  .afc-card--player .afc-availability--suspended small { overflow: visible; white-space: normal; }
+  .afc-card--player .afc-bars { display: none; }
+  .afc-card--player .afc-card__footer { flex: 0 0 auto; min-height: 29px; margin-top: auto; padding-top: 4px; }
+  .afc-card--player .afc-card__footer > span { min-width: 0; font-size: 10px; }
+  .afc-card--player .afc-card__footer button { min-height: 27px; font-size: 9px !important; }
+}

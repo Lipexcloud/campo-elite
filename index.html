@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1114">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Campo Elite — seu próximo capítulo como treinador começa aqui.">
+  <title>Campo Elite — Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./components/animated-football-cards/football-cards.css">
+  <link rel="stylesheet" href="./components/animated-football-cards/football-cards-game.css">
+  <link rel="stylesheet" href="./components/live-match-radar/live-match-radar.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="main-navigation" class="sidebar" aria-label="Navegação principal" aria-hidden="false">
+      <a class="brand" href="#inicio" data-page="home" aria-label="Campo Elite, início">
+        <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 43 15v18L24 44 5 33V15L24 4Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 11v26M10 17l28 14M38 17 10 31" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="5" fill="currentColor"/></svg></span>
+        <span class="brand-copy"><strong>CAMPO<span>ELITE</span></strong><small>FOOTBALL MANAGER</small></span>
+      </a>
+      <div class="club-mini">
+        <div class="crest">A<span>FC</span></div>
+        <div><strong>Atlético Aurora</strong><small>BRASILEIRÃO · SÉRIE A</small></div>
+        <span class="club-menu" aria-hidden="true">⌄</span>
+      </div>
+      <div class="nav-label">CENTRAL DO TREINADOR</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-page="home" aria-label="Visão geral"><span class="nav-icon">⌂</span><span>Visão geral</span><kbd>01</kbd></button>
+        <button class="nav-item" data-page="squad" aria-label="Elenco"><span class="nav-icon">♙</span><span>Elenco</span><kbd>02</kbd></button>
+        <button class="nav-item" data-page="realLeagues" aria-label="Clubes e elencos reais"><span class="nav-icon">⚽</span><span>Elencos reais</span><kbd>03</kbd></button>
+        <button class="nav-item" data-page="realSeason" aria-label="Temporada real Série A e Série B"><span class="nav-icon">◉</span><span>Temporada real</span><kbd>04</kbd></button>
+        <button class="nav-item" data-page="tactics" aria-label="Tática"><span class="nav-icon">◈</span><span>Tática</span><kbd>05</kbd></button>
+        <button class="nav-item" data-page="matches" aria-label="Partidas"><span class="nav-icon">◷</span><span>Partidas</span><kbd>06</kbd></button>
+        <button class="nav-item" data-page="market" aria-label="Mercado"><span class="nav-icon">◎</span><span>Mercado</span><kbd>07</kbd><i class="nav-dot"></i></button>
+        <button class="nav-item" data-page="training" aria-label="Treino e base"><span class="nav-icon">↗</span><span>Treino & base</span><kbd>08</kbd></button>
+        <button class="nav-item" data-page="finance" aria-label="Finanças"><span class="nav-icon">▤</span><span>Finanças</span><kbd>09</kbd></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="season-card"><div class="season-icon">✦</div><div><span>ÉPOCA 2026</span><strong>O sonho começa agora.</strong></div><div class="season-arrow">↗</div></div>
+        <div class="user-mini"><div class="user-avatar">JA</div><div class="user-copy"><strong>João Arantes</strong><small>Treinador principal</small></div><button class="more-btn" data-action="save" title="Salvar progresso" aria-label="Salvar progresso">•••</button></div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left"><button class="mobile-menu" data-action="mobile-menu" aria-label="Abrir menu" aria-controls="main-navigation" aria-expanded="false">☰</button><div class="breadcrumb"><span id="crumb-club">Atlético Aurora</span><b>/</b><strong id="crumb-current">Visão geral</strong></div></div>
+        <div class="topbar-right">
+          <div class="season-pill"><span class="status-pulse"></span><span id="season-label">TEMPORADA 2026</span><i></i><span id="round-label">RODADA 08</span></div>
+          <button class="icon-button inbox-button" data-action="inbox" aria-label="Abrir mensagens"><span>▱</span><i></i></button>
+          <div class="top-avatar">JA</div>
+        </div>
+      </header>
+      <main id="view" class="page-content" aria-live="polite"></main>
+      <footer class="app-footer"><span id="footer-mode">CAMPO ELITE <i>·</i> MODO CARREIRA</span><span>Progresso salvo neste dispositivo <b class="save-indicator">●</b></span></footer>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+</body>
+</html>
