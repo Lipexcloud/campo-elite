@@ -99,13 +99,13 @@ function renderAvailability(card) {
     const hasRemaining = availability.matchesRemaining !== undefined && availability.matchesRemaining !== null && Number.isInteger(remaining) && remaining >= 0;
     details.push(hasRemaining ? `Retorno em ${remaining} ${remaining === 1 ? "jogo" : "jogos"}` : "Jogos restantes não informados");
   } else if (type === "suspended") {
-    label = "Suspenso por acúmulo de amarelos";
-    details.push("Cartões em partidas distintas");
+    label = "Suspenso por acúmulo de amarelos em partidas distintas";
     details.push(availability.nextMatch ? `Próximo jogo perdido: ${availability.nextMatch}` : "Próximo jogo perdido não informado");
   } else if (type === "unknown") label = "Situação não informada";
   else return "";
   const accessibleLabel = [label, ...details].filter(Boolean).join(". ");
-  return `<div class="afc-availability afc-availability--${type}" role="group" aria-label="Disponibilidade: ${escapeHTML(accessibleLabel)}"><strong>${escapeHTML(label)}</strong>${details.map(detail => `<small>${escapeHTML(detail)}</small>`).join("")}</div>`;
+  const visibleLabel = type === "suspended" ? "Suspenso" : label;
+  return `<div class="afc-availability afc-availability--${type}" role="group" aria-label="Disponibilidade: ${escapeHTML(accessibleLabel)}" title="${escapeHTML(accessibleLabel)}"><strong>${escapeHTML(visibleLabel)}</strong>${details.map(detail => `<small>${escapeHTML(detail)}</small>`).join("")}</div>`;
 }
 
 function renderBars(stats = []) {
